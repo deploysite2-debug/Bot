@@ -1,0 +1,30 @@
+{
+  "antibadword": {},
+  "antilink": {},
+  "welcome": {},
+  "goodbye": {},
+  "chatbot": {},
+  "warnings": {},
+  "sudo": [],
+  "bibleQuiz": {
+    "enabled": {},
+    "scores": {},
+    "groupScores": {},
+    "config": {}
+  },
+  "bibleRiddle": {
+    "enabled": {},
+    "scores": {},
+    "groupScores": {},
+    "config": {}
+  },
+  "bibleScramble": {
+    "enabled": {},
+    "scores": {},
+    "groupScores": {},
+    "config": {}
+  },
+  "bibleStudy": {
+    "versionByChat": {}
+  }
+}

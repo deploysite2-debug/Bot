@@ -1,0 +1,11 @@
+{
+  "antiLag": false,
+  "antiBug": false,
+  "contactOnly": "off",
+  "optimizationEnabled": false,
+  "blockedCodes": [],
+  "foreignFilter": false,
+  "userCountryCode": null,
+  "cacheCleanIntervalMs": 1800000,
+  "maxMessagesPerMinute": 30
+}
