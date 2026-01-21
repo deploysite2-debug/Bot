@@ -1,5 +1,6 @@
 /**
  * WA BOT TREE MD - A WhatsApp Bot
+ * WA BOT TREE MD - A WhatsApp Bot
  * Copyright (c) 2024 WA BOT TREE
  * 
  * This program is free software: you can redistribute it and/or modify
@@ -121,7 +122,6 @@ async function startXeonBotInc() {
     const XeonBotInc = makeWASocket({
         version,
         logger: pino({ level: 'silent' }),
-        printQRInTerminal: printQRInTerminalFlag,
         browser: ["Ubuntu", "Chrome", "20.0.04"],
         auth: {
             creds: state.creds,
@@ -263,8 +263,13 @@ async function startXeonBotInc() {
 
     // Connection handling
     XeonBotInc.ev.on('connection.update', async (s) => {
-        const { connection, lastDisconnect } = s
-        if (connection == "open") {
+        const { connection, lastDisconnect, qr } = s;
+        if (qr) {
+            const qrcode = require('qrcode-terminal');
+            console.log('Please scan the QR code to continue:');
+            qrcode.generate(qr, { small: true });
+        }
+        if (connection === 'open') {
             console.log(chalk.magenta(` `))
             console.log(chalk.yellow(`🌿Connected to => ` + JSON.stringify(XeonBotInc.user, null, 2)))
 
@@ -320,15 +325,52 @@ async function startXeonBotInc() {
 
         }
         if (connection === 'close') {
-            const statusCode = lastDisconnect?.error?.output?.statusCode
-            if (statusCode === DisconnectReason.loggedOut || statusCode === 401) {
-                try {
-                    rmSync('./session', { recursive: true, force: true })
-                } catch { }
-                console.log(chalk.red('Session logged out. Please re-authenticate.'))
-                startXeonBotInc()
-            } else {
-                startXeonBotInc()
+            const reason = new Boom(lastDisconnect?.error)?.output.statusCode;
+            console.log(chalk.red(`Connection closed. Reason: ${reason}`));
+
+            switch (reason) {
+                case DisconnectReason.badSession:
+                    console.log(chalk.yellow('Bad session file. Deleting session and reconnecting...'));
+                    try {
+                        rmSync('./session', { recursive: true, force: true });
+                    } catch (e) {
+                        console.error('Failed to delete session:', e);
+                    }
+                    startXeonBotInc();
+                    break;
+                case DisconnectReason.connectionClosed:
+                    console.log(chalk.yellow('Connection closed. Reconnecting...'));
+                    startXeonBotInc();
+                    break;
+                case DisconnectReason.connectionLost:
+                    console.log(chalk.yellow('Connection lost from server. Reconnecting...'));
+                    startXeonBotInc();
+                    break;
+                case DisconnectReason.connectionReplaced:
+                    console.log(chalk.red('Connection replaced. Another session was opened. Halting.'));
+                    process.exit(1); // Exit because another instance is running
+                    break;
+                case DisconnectReason.loggedOut:
+                    console.log(chalk.red('Device logged out. Deleting session. Please re-authenticate.'));
+                     try {
+                        rmSync('./session', { recursive: true, force: true });
+                    } catch (e) {
+                        console.error('Failed to delete session:', e);
+                    }
+                    startXeonBotInc(); // Restart to get new QR/Pairing code
+                    break;
+                case DisconnectReason.restartRequired:
+                    console.log(chalk.yellow('Restart required. Restarting...'));
+                    startXeonBotInc();
+                    break;
+                case DisconnectReason.timedOut:
+                    console.log(chalk.yellow('Connection timed out. Reconnecting...'));
+                    startXeonBotInc();
+                    break;
+                default:
+                    console.log(chalk.grey(`Unknown disconnection reason: ${reason}. Attempting to reconnect.`));
+                    startXeonBotInc();
+                    break;
             }
         }
     })

@@ -1,5 +1,5 @@
 {
-  "antiLag": false,
+  "antiLag": true,
   "antiBug": false,
   "contactOnly": "off",
   "optimizationEnabled": false,

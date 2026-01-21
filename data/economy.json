@@ -1,0 +1,50 @@
+{
+  "110514239733859@lid": {
+    "userId": "110514239733859@lid",
+    "wallet": 500,
+    "bank": 0,
+    "loans": 0,
+    "savings": 0,
+    "inventory": [],
+    "lastDaily": "2026-01-21T11:49:51.306Z",
+    "lastWork": null,
+    "lastGamble": null,
+    "lastInterestAt": null,
+    "lastRiskAt": null,
+    "boostExpiresAt": null,
+    "dailyStreak": 1,
+    "bestDailyStreak": 1,
+    "achievements": {
+      "streak3": false,
+      "streak7": false,
+      "highRoller": false,
+      "gambler": 0,
+      "benefactor": false,
+      "tycoon": false
+    }
+  },
+  "231559554699449@lid": {
+    "userId": "231559554699449@lid",
+    "wallet": 1000,
+    "bank": 0,
+    "loans": 0,
+    "savings": 0,
+    "inventory": [],
+    "lastDaily": "2026-01-21T11:51:30.656Z",
+    "lastWork": null,
+    "lastGamble": null,
+    "lastInterestAt": null,
+    "lastRiskAt": null,
+    "boostExpiresAt": null,
+    "dailyStreak": 1,
+    "bestDailyStreak": 1,
+    "achievements": {
+      "streak3": false,
+      "streak7": false,
+      "highRoller": false,
+      "gambler": 0,
+      "benefactor": false,
+      "tycoon": false
+    }
+  }
+}
